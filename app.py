@@ -376,8 +376,14 @@ st.dataframe(
     hide_index=True
 )
 
+csv_data = results.to_csv(index=False)
 
-# ---------------------------------------------------------
+st.download_button(
+    label="📥 Download Results as CSV",
+    data=csv_data,
+    file_name="fluid_flow_results.csv",
+    mime="text/csv"
+)
 # PRESSURE DROP CHART
 # ---------------------------------------------------------
 
