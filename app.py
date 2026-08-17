@@ -384,6 +384,38 @@ st.download_button(
     file_name="fluid_flow_results.csv",
     mime="text/csv"
 )
+# ---------------------------------------------------------
+# ENGINEERING INTERPRETATION
+# ---------------------------------------------------------
+
+st.subheader("Engineering Interpretation")
+
+if flow_regime == "Laminar":
+    interpretation = (
+        "The flow is laminar. Fluid particles move in relatively orderly "
+        "layers, and viscous effects dominate the flow behavior."
+    )
+elif flow_regime == "Transitional":
+    interpretation = (
+        "The flow is transitional. The flow is between laminar and turbulent "
+        "conditions, so small changes in operating conditions may affect "
+        "the flow behavior."
+    )
+else:
+    interpretation = (
+        "The flow is turbulent. Mixing is significant and frictional effects "
+        "are important when evaluating pressure losses and pipe-system design."
+    )
+
+st.info(interpretation)
+
+st.write(
+    f"**Pressure-drop assessment:** The calculated pressure drop is "
+    f"**{pressure_drop / 1000:.3f} kPa** over the {length:.1f} m pipe. "
+    "This value should be considered when evaluating pumping requirements "
+    "and pipe diameter selection."
+)
+# ---------------------------------------------------------
 # PRESSURE DROP CHART
 # ---------------------------------------------------------
 
